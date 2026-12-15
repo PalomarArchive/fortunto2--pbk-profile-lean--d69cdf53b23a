@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "H1.exact_profile",
+    "H1.scalar",
+    "H1.finite_chain",
+    "H1.star_pairs",
+    "H1.star_eq",
+    "H1.star_gcd",
+    "H1.count_survivors",
+    "H1.arbitrary_iff",
+    "H1.primes_iff",
+    "H1.finite_strict",
+    "H1.row3",
+    "H1.row5",
+    "H1.row6",
+    "H1.row7",
+    "H1.row10",
+    "H1.corollary"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

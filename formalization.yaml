@@ -1,0 +1,161 @@
+# Copyright 2026 Rustam Salavatov
+# SPDX-License-Identifier: Apache-2.0
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Finite profile theorems for general-base Romanoff obstructions"
+  description: >-
+    The finite averaging problem for p + b^k asks how much information about
+    shifts can be discarded while retaining an upper bound or the exact
+    survivor count. We prove a conditional mean formula, the Jensen chain,
+    both directions of the lossless modulus criterion for arbitrary sets and
+    for prime hits, and a strict gain criterion. Five small arithmetic
+    certificates support a conditional application to the published examples.
+  authors: ["Rustam Salavatov"]
+  responsible_maintainers: ["Rustam Salavatov"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11P32", "11B05", "11Y60"]
+sources:
+  - title: "Upper and lower bounds for the density of the integers p+b^k for b=3,5,6,7,10"
+    authors: ["Rustam Salavatov"]
+    id: "doi:10.5281/zenodo.25206022"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25206022"
+    relationship: "formalizes"
+    note: "Version 2. Finite part of Theorem 1, Theorem 2, Lemma 3, five rows and conditional Corollary 4."
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Romanoff profile Lean formalization"
+    authors: ["Rustam Salavatov"]
+    id: "https://github.com/fortunto2/romanoff-profile-lean/tree/6e2dc14d5293a89937a07edcdb4d43b9bf9073e2"
+    type: "other"
+    location: "https://github.com/fortunto2/romanoff-profile-lean"
+    relationship: "adapts"
+    note: "Generalized profile definitions, fiber sums, Jensen averaging and cap concavity."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "An upper bound 0.4893562 for the upper density of the integers p+2^k (Lemma 2)"
+    authors:
+      - "David Niedbala Giraudin"
+    id: "hexagon:2611.00570v1"
+    type: "paper"
+    location: "https://hexagonmath.org/2611.00570v1"
+    relationship: "background"
+    note: "His Lemma 2 averages the added primes by Jensen's inequality; the scalar endpoint here is the mean-factor form of that step."
+    author_endorsement: "not-contacted"
+  - title: "Upper bound C45 < 0.48935468 via a translation-orbit generalized Jensen obstruction certificate"
+    authors:
+      - "Alexander LaVerdi"
+    id: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/23-romanoff-constant-c45"
+    type: "other"
+    location: "https://github.com/alexanderlvdi/verified-results"
+    relationship: "background"
+    note: "Units (clusters, coupled primes, fractional primes, mixed-order translation-orbit groups) and the unit-by-unit Jensen step."
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/fortunto2/romanoff-profile-lean/tree/6e2dc14d5293a89937a07edcdb4d43b9bf9073e2"
+    relationship: "builds-on"
+    note: "C45 (Palomar submission nj2j0rc61fjx) proves the base-two obstruction bound. H1 generalizes the finite profile argument to other bases."
+status:
+  scope: >-
+    Finite profile theorems for positive periods, including the prime-coordinate
+    converse and the conditional strict improvement for a realized witness.
+    No general-base density reduction or production bound is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex (Lean development and revisions)", "Claude Opus and GPT-6.3 Astra (review)"]
+      framework: "Codex"
+      tool_setup: "Lean 4.36.0 and Mathlib v4.36.0 via Lake. The kernel checks the five rows by reduction."
+      cost:
+        wall_time: "3 min 11 s for the first pinned build. Total development time was not tracked."
+        spend_usd: "subscription-based"
+        hardware: "One commodity macOS machine for local builds and comparison."
+      prompting_notes: "Agents received the paper, the earlier C45 development and feedback on statement fidelity."
+  spend_usd: "subscription-based"
+  notes: "Agents produced the statements and proofs under the author's direction."
+fidelity:
+  divergences: >-
+    The law uses independent residue coordinates and a common period.
+    baseR evaluates powers at r.val. Periodic interpretation requires b^T = 1
+    modulo Mb, which finite_chain does not require. The
+    count bridge pins the base shift at zero. Equality of the two conditional
+    averages under reindexing is implicit. Corollary 4 assumes realization in
+    the partition and the threshold enclosure for the log and prime product.
+review:
+  status: "agent-reviewed"
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: "Agents reviewed the first version. The revisions address their findings. No independent human review is claimed."
+alignment:
+  namespace: "H1"
+  statements:
+    - source: "Theorem 1, profile formula"
+      lean: "H1.exact_profile"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1, scalar endpoint"
+      lean: "H1.scalar"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1, finite chain"
+      lean: "H1.finite_chain"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 2, pairwise characterization"
+      lean: "H1.star_pairs"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 2, least modulus"
+      lean: "H1.star_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 2, retained divisors"
+      lean: "H1.star_gcd"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorems 1 and 2, count with the base shift fixed at zero"
+      lean: "H1.count_survivors"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 2, arbitrary sets"
+      lean: "H1.arbitrary_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 2, prime hits"
+      lean: "H1.primes_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3, strictness"
+      lean: "H1.finite_strict"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 4, arithmetic for b = 3"
+      lean: "H1.row3"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 4, arithmetic for b = 5"
+      lean: "H1.row5"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 4, arithmetic for b = 6"
+      lean: "H1.row6"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 4, arithmetic for b = 7"
+      lean: "H1.row7"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 4, arithmetic for b = 10"
+      lean: "H1.row10"
+      module: "Challenge"
+      status: "proved"
+    - source: "Conditional Corollary 4, given partition realization and threshold enclosure"
+      lean: "H1.corollary"
+      module: "Challenge"
+      status: "proved"
+acknowledgements: "We thank the Mathlib and Palomar contributors for the library and template, and David Niedbala Giraudin and Alexander LaVerdi for the averaging arguments developed further here."
