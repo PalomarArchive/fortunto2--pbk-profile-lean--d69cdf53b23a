@@ -66,9 +66,12 @@ lake comparator  # Linux with bubblewrap (bwrap)
 
 [Challenge.lean](Challenge.lean) contains the definitions and 16 statements
 with intentional proof placeholders. [Solution.lean](Solution.lean)
-imports the proofs independently. Comparator checks all 16 statements and
-compares all 28 definitions by value. The empty `definition_names` array in
-[comparator.json](comparator.json) leaves no definition holes.
+imports the proofs independently. Comparator checks that the 16 solution
+theorems have exactly the statement types of the challenge, so the
+definitions those statements use are the challenge's. The empty
+`definition_names` array in [comparator.json](comparator.json) means the
+challenge leaves no definition for the solution to supply. The mechanical
+report lists the 16 theorems; it does not list the 28 definitions one by one.
 [Audit.lean](Audit.lean) lists the axioms used by each solution theorem.
 
 ## Authorship and AI use
