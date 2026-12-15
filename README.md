@@ -80,3 +80,7 @@ the proof and clarify its assumptions. See [formalization.yaml](formalization.ya
 for source credits, including the averaging arguments of David Niedbala
 Giraudin and Alexander LaVerdi. The code is licensed under
 [Apache-2.0](LICENSE).
+
+## Citation
+
+Archived on Zenodo: [doi:10.5281/zenodo.25238122](https://doi.org/10.5281/zenodo.25238122) (all versions).
