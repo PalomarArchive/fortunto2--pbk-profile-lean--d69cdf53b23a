@@ -3,7 +3,11 @@ SPDX-License-Identifier: Apache-2.0
 Adapted from fortunto2/romanoff-profile-lean at 6e2dc14d5293a89937a07edcdb4d43b9bf9073e2.
 ProfileJensen cap concavity generalized to arbitrary real cap and slope.
 -/
-import H1.Law
+module
+
+public import H1.Law
+
+@[expose] public section
 namespace H1
 open Finset
 noncomputable section

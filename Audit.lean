@@ -1,6 +1,8 @@
 /- Copyright 2026 Rustam Salavatov
 SPDX-License-Identifier: Apache-2.0
 -/
+module
+
 import Solution
 
 #print axioms H1.card_fiber_eq

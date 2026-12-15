@@ -1,7 +1,11 @@
 /- Copyright 2026 Rustam Salavatov
 SPDX-License-Identifier: Apache-2.0
 -/
-import Std
+module
+
+public import Std
+
+@[expose] public section
 namespace H1
 
 def survivorsList (b l : Nat) (hits : List (Nat × Nat)) :=

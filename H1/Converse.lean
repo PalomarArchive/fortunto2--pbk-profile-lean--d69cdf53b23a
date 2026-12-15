@@ -1,7 +1,11 @@
 /- Copyright 2026 Rustam Salavatov
 SPDX-License-Identifier: Apache-2.0
 -/
-import H1.Overlap
+module
+
+public import H1.Overlap
+
+@[expose] public section
 namespace H1
 open Finset
 noncomputable section

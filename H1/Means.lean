@@ -3,7 +3,11 @@ SPDX-License-Identifier: Apache-2.0
 Adapted from fortunto2/romanoff-profile-lean at 6e2dc14d5293a89937a07edcdb4d43b9bf9073e2.
 ExactProfile fiber Jensen argument separated into total and jensen for finite maps.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 namespace H1
 open Finset
 noncomputable section

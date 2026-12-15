@@ -1,8 +1,12 @@
 /- Copyright 2026 Rustam Salavatov
 SPDX-License-Identifier: Apache-2.0
 -/
-import H1.Modulus
-import H1.Chain
+module
+
+public import H1.Modulus
+public import H1.Chain
+
+@[expose] public section
 namespace H1
 noncomputable section
 open Finset

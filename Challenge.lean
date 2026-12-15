@@ -3,7 +3,11 @@ SPDX-License-Identifier: Apache-2.0
 Adapted from fortunto2/romanoff-profile-lean at 6e2dc14d5293a89937a07edcdb4d43b9bf9073e2.
 Generalized profile definitions from RomanoffProfile/Defs and ExactProfile.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! # Finite profile theorems for general-base Romanoff obstructions
 This is the standalone statement file. See Solution for the proofs.
